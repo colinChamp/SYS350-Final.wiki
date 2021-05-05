@@ -153,6 +153,9 @@ define command{
 ![Image todo]()
 #### Sources
 https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/4/en/quickstart.html
+
 https://www.altaro.com/vmware/how-to-monitor-esxi-with-nagios-core-part-2/
+
 https://kb.vmware.com/s/article/1025757
+
 https://www.claudiokuenzler.com/monitoring-plugins/check_esxi_hardware.php
