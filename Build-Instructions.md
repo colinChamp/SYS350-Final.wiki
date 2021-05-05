@@ -78,7 +78,7 @@ chmod 755 check_esxi_hardware.py
     * `-v` is verbose output
 * My output looks something like this
 
-![Image todo]()
+![](https://github.com/colinChamp/SYS350-Final/blob/main/Pictures/PythonScriptOutput.png)
 
 * After confirming this works we need to add appropriate nagios config files
 
@@ -148,9 +148,9 @@ define command{
 #### Confirming this works in the nagios web ui
 * Navigate to the nagios web ui and click on the services tab on the left
 * You should see a screen like this
-![Image todo]()
+![](https://github.com/colinChamp/SYS350-Final/blob/main/Pictures/NagiosServices.png)
 * You can see the esxi commands and click on it to see more information
-![Image todo]()
+![](https://github.com/colinChamp/SYS350-Final/blob/main/Pictures/ESXICommand.png)
 #### Sources
 https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/4/en/quickstart.html
 
