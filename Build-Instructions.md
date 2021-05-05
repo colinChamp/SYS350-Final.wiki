@@ -81,6 +81,9 @@ chmod 755 check_esxi_hardware.py
 ![Image todo]()
 
 * After confirming this works we need to add appropriate nagios config files
+
+#### Custom config files
+
 * Create a file called `/usr/local/nagios/etc/objects/esxi.cfg`
 * Add this to the file
 ```
@@ -126,3 +129,30 @@ define service {
     * `host_name` is the server to execute the command on
     * `service_description` is the description of the command
     * `check_command` is the command to run
+* Next we are editing `/usr/local/nagios/etc/objects/commands.cfg` by adding our custom command
+* Add this to the bottom of the file
+```
+
+define command{
+    command_name check_esxi_hardware
+    command_line python3 $USER1$/check_esxi_hardware.py -H $HOSTADDRESS$ -U $ARG1$ -P $ARG2$ -V $ARG3$ -v
+}
+```
+* This makes it so when the service is called from esxi.cfg it will actually run the python script
+* Next up is `/usr/local/nagios/etc/nagios.cfg`
+* Simply add `cfg_file=/usr/local/nagios/etc/objects/esxi.cfg` below the other cfg files
+* This makes it so the nagios daemon will actually initialize and check the esxi.cfg file
+* Confirm everything is set by running `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`
+* If this returns no errors then simply restart nagios with `systemctl restart nagios`
+
+#### Confirming this works in the nagios web ui
+* Navigate to the nagios web ui and click on the services tab on the left
+* You should see a screen like this
+![Image todo]()
+* You can see the esxi commands and click on it to see more information
+![Image todo]()
+#### Sources
+https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/4/en/quickstart.html
+https://www.altaro.com/vmware/how-to-monitor-esxi-with-nagios-core-part-2/
+https://kb.vmware.com/s/article/1025757
+https://www.claudiokuenzler.com/monitoring-plugins/check_esxi_hardware.php
