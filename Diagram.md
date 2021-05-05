@@ -1,0 +1,1 @@
+![](https://github.com/colinChamp/SYS350-Final/blob/main/Pictures/NagiosDiagram.png)
